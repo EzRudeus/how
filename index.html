@@ -1,41 +1,10 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#090c0c" />
-    <meta
-      name="description"
-      content="Build clear AI prompts and explore binary search, language model sampling and prompt design with interactive examples."
-    />
-    <title>How — AI Tutor & Prompt Lab</title>
-    <link rel="icon" href="/bot.svg" />
-  </head>
-  <body>
-    <header>
-      <nav class="wrap">
-        <a class="logo" href="#top"
-          ><img src="/bot.svg" width="36" height="36" alt="" />How</a
-        >
-        <a href="#ask">Ask</a><a href="#builder">Builder</a
-        ><a href="#learn">Learn</a
-        ><a
-          class="git"
-          href="https://github.com/EzRudeus/how"
-          target="_blank"
-          rel="noopener"
-          >GitHub ↗</a
-        >
-      </nav>
-    </header>
-    <main id="top" class="wrap">
+<div data-page="/">
       <section class="hero">
         <div>
           <div class="eyebrow"><i></i> LOCAL AI PLAYGROUND</div>
           <h1>Ask <span>How</span></h1>
           <p>
-            Explore AI and algorithms with sources.<br />Turn a project idea
-            into a working plan.
+            Explore AI and algorithms with sources.<br />Ask a question or test your knowledge.
           </p>
         </div>
         <div class="art" aria-hidden="true">
@@ -81,7 +50,7 @@
               ></textarea>
               <div class="sendrow">
                 <button type="button" id="useIdea" class="plain">
-                  Use in builder ↓</button
+                  Use in builder →</button
                 ><button type="button" id="stop" class="step" hidden>
                   Stop</button
                 ><button class="primary" id="send">Ask How ↑</button>
@@ -108,116 +77,4 @@
           </div>
         </aside>
       </section>
-      <section class="sectionTitle" id="builder">
-        <div class="eyebrow">PROJECT WORKSHOP</div>
-        <h2>Prompt <span>Lab</span></h2>
-        <p>Shape your request and export a project starter kit.</p>
-      </section>
-      <section id="workspace" aria-label="Prompt builder">
-        <form class="card" id="editor">
-          <div class="bar">
-            <h2><em>01</em> Your idea</h2>
-            <button type="reset" class="plain">↺ Reset</button>
-          </div>
-          <div class="inside">
-            <label for="idea">What do you want to do?</label>
-            <div class="field">
-              <textarea
-                id="idea"
-                maxlength="1600"
-                rows="4"
-                required
-                placeholder="Describe a problem, a project or something you want to learn..."
-              >
-How does a language model predict the next word?</textarea
-              ><small id="count"></small>
-            </div>
-            <div class="examples">
-              <span>Try</span
-              ><button type="button" data-example="0">Algorithms</button
-              ><button type="button" data-example="1">AI</button
-              ><button type="button" data-example="2">Coding</button>
-            </div>
-            <fieldset>
-              <legend>Mode</legend>
-              <div id="modes"></div>
-            </fieldset>
-            <div class="pair">
-              <label
-                >Depth<select id="depth">
-                  <option>Beginner</option>
-                  <option>Intermediate</option>
-                  <option>Advanced</option>
-                </select></label
-              ><label
-                >Format<select id="format">
-                  <option>Step by step</option>
-                  <option>Short answer</option>
-                  <option>Code walkthrough</option>
-                  <option>Comparison table</option>
-                </select></label
-              >
-            </div>
-            <details>
-              <summary>More context</summary>
-              <label for="extra">Audience, tools or constraints</label
-              ><textarea
-                id="extra"
-                rows="3"
-                maxlength="1200"
-                placeholder="I know Python. Use only the standard library."
-              ></textarea>
-            </details>
-            <button class="primary" type="submit">
-              Build prompt <span>→</span>
-            </button>
-          </div>
-        </form>
-        <article class="card output" id="result">
-          <div class="bar">
-            <h2><em>02</em> Your prompt</h2>
-            <small id="state" role="status">Ready</small>
-          </div>
-          <div class="tabs">
-            <button id="showPrompt" aria-pressed="true">Prompt</button
-            ><button id="showWhy" aria-pressed="false">Why it works</button
-            ><button id="showTest" aria-pressed="false">Stress test</button>
-          </div>
-          <div id="preview" tabindex="0" aria-label="Prompt output"></div>
-          <div class="actions">
-            <small id="words"></small><button id="copy">Copy prompt</button>
-          </div>
-        </article>
-      </section>
-      <section class="card kit inside">
-        <div>
-          <h3>Developer kit</h3>
-          <p>
-            Download your brief, prompt, acceptance checklist and six reusable
-            skills as Markdown. Review the files before adding them to a
-            project.
-          </p>
-        </div>
-        <div>
-          <button id="download" class="step">Download ZIP ↓</button
-          ><button id="askPrompt" class="step">Send to tutor ↑</button
-          ><small id="kitStatus" role="status"></small>
-        </div>
-      </section>
-      <section id="learn">
-        <div class="eyebrow">INTERACTIVE LESSONS</div>
-        <h2>How it <span>works</span></h2>
-        <p>Change one input and see what happens.</p>
-        <div class="lessons">
-          <div id="topics"></div>
-          <article class="card inside" id="lesson"></article>
-        </div>
-      </section>
-    </main>
-    <footer class="wrap">
-      <a href="#top">↑ Back to top</a
-      ><span>Built by <a href="https://github.com/EzRudeus">Rudeus</a></span>
-    </footer>
-    <script type="module" src="/main.js"></script>
-  </body>
-</html>
+</div>

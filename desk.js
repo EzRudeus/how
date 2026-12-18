@@ -1,3 +1,4 @@
+import { go } from "./pages.js";
 import { library, search } from "./library.js";
 import { createWorker } from "./tutor.js";
 
@@ -22,7 +23,7 @@ function link(entry) {
   a.rel = "noopener";
   return a;
 }
-export function setup(getPrompt) {
+export function setup() {
   const thread = $("thread"),
     input = $("question");
   let ai = false,
@@ -304,42 +305,18 @@ export function setup(getPrompt) {
       $("askForm").requestSubmit();
     }
   };
-  function builder(text) {
+  async function builder(text) {
     if (!text) {
       input.focus();
       return;
     }
+    if (!(await go("/builder/"))) return;
     $("idea").value = text.slice(0, 1600);
     $("idea").dispatchEvent(new Event("input", { bubbles: true }));
     $("showPrompt").click();
-    $("builder").scrollIntoView();
+    $("idea").focus({ preventScroll: true });
   }
   $("useIdea").onclick = () => builder(input.value.trim() || last);
-  $("askPrompt").onclick = () => {
-    const text = getPrompt();
-    if (!text || text.length > input.maxLength) {
-      $("kitStatus").textContent =
-        "Enter a prompt up to 1,800 characters for chat.";
-      return;
-    }
-    select(true);
-    input.value = text;
-    $("ask").scrollIntoView();
-    input.focus({ preventScroll: true });
-  };
-  $("download").onclick = async () => {
-    if (!getPrompt()) {
-      $("kitStatus").textContent = "Enter a project idea first.";
-      return;
-    }
-    try {
-      const { download } = await import("./kit.js");
-      download($("idea").value, getPrompt());
-      $("kitStatus").textContent = "Project kit created.";
-    } catch {
-      $("kitStatus").textContent = "Download failed. Please try again.";
-    }
-  };
   welcome();
   list();
   state();

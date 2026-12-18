@@ -1,6 +1,14 @@
 # How — AI Tutor & Prompt Lab
 
-A one-page study and development workspace by Rudeus. Search 41 short lessons, try a quiz, prepare a prompt and export a project brief with reusable developer skills.
+A study and development workspace by Rudeus. Search 41 short lessons, try a quiz, prepare a prompt and export a project brief with reusable developer skills.
+
+## Pages
+
+- `/` opens the tutor, study library and quiz.
+- `/builder/` opens Prompt Lab and the ZIP exporter.
+- `/learn/` opens interactive lessons.
+
+Each URL has an HTML entry point. Navigation keeps the current session in memory so a loaded model and drafts survive page switches. Reloading starts a fresh session.
 
 ## Local AI
 
