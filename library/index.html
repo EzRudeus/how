@@ -1,0 +1,33 @@
+<div data-page="/library/">
+  <section class="sectionTitle">
+    <div class="eyebrow">STUDY COLLECTION</div>
+    <h1>Study <span>Library</span></h1>
+    <p>Browse the notes, follow the sources or test yourself by subject.</p>
+  </section>
+  <section class="desk collection" aria-label="Study library">
+    <aside class="card shelf">
+      <div class="bar">
+        <h2>Topics</h2>
+        <small id="total"></small>
+      </div>
+      <div class="inside">
+        <input
+          type="search"
+          id="filter"
+          aria-label="Search library"
+          placeholder="Find a concept…"
+        /><select id="group" aria-label="Subject">
+          <option>All subjects</option>
+        </select>
+        <div id="matches"></div>
+        <button class="step" id="quiz">Quiz me →</button>
+      </div>
+    </aside>
+    <article
+      class="card reader"
+      id="reader"
+      tabindex="-1"
+      aria-live="polite"
+    ></article>
+  </section>
+</div>

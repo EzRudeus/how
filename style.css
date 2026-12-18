@@ -629,7 +629,7 @@ button:disabled {
 
 .desk {
   display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr);
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 1.9fr);
   gap: 20px;
   align-items: start;
 }
@@ -859,5 +859,88 @@ main:focus {
   #learn,
   .sectionTitle {
     padding: 30px 0 18px;
+  }
+}
+
+.tutorPage .chat {
+  width: 100%;
+}
+.reader {
+  padding: clamp(18px, 3vw, 32px);
+  scroll-margin-top: 14px;
+  overflow-wrap: anywhere;
+  background: linear-gradient(145deg, #13201c, #0e1413 60%);
+}
+.reader > div:first-child,
+.reader > div > div:first-child {
+  color: var(--mint);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.reader h2 {
+  font: clamp(14px, 1.45vw, 19px)/1.7 var(--pixel);
+  margin: 16px 0;
+}
+.reader p {
+  color: #dae5e0;
+  line-height: 1.9;
+  margin: 16px 0;
+}
+.reader a {
+  color: var(--mint);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.readerActions {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 28px;
+}
+.reader button {
+  margin: 4px 8px 4px 0;
+}
+.reader button:hover,
+#matches button[aria-pressed="true"] {
+  background: #19342c;
+  color: var(--mint);
+}
+#matches button:after {
+  content: "→";
+}
+.reader:focus-visible {
+  outline-offset: -3px;
+}
+@media (max-width: 560px) {
+  nav {
+    gap: 10px;
+  }
+  .collection .inside {
+    padding: 14px;
+  }
+  .collection .bar {
+    min-height: 48px;
+  }
+  .collection #matches {
+    max-height: 138px;
+  }
+  #filter {
+    font-size: 16px;
+  }
+}
+@media (max-width: 375px) {
+  nav {
+    gap: 8px;
+    font-size: 10px;
+  }
+  .logo {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .logo img {
+    width: 22px;
+  }
+  .git {
+    padding: 3px;
   }
 }

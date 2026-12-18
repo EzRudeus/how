@@ -5,7 +5,11 @@ import { resolve } from "node:path";
 const pages = {
   "/": [
     "Ask How — AI Tutor",
-    "Search the study library, take a quiz or run a small AI tutor locally.",
+    "Ask questions using local study notes or run a small AI tutor on your device.",
+  ],
+  "/library/": [
+    "Study Library — How",
+    "Explore sourced notes and quizzes on AI, algorithms, machine learning and prompting.",
   ],
   "/builder/": [
     "Prompt Lab — How",

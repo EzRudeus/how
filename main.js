@@ -11,7 +11,7 @@ import {
 } from "./engine.js";
 
 const $ = (id) => document.getElementById(id);
-import { setup } from "./desk.js";
+import { setup, setupLibrary } from "./desk.js";
 import { start, go } from "./pages.js";
 function node(tag, text) {
   const el = document.createElement(tag);
@@ -271,4 +271,9 @@ function setupLessons() {
   options("topics", Object.keys(lessons), teach);
   teach("Binary search");
 }
-start({ "/": setup, "/builder/": setupBuilder, "/learn/": setupLessons });
+start({
+  "/": setup,
+  "/library/": setupLibrary,
+  "/builder/": setupBuilder,
+  "/learn/": setupLessons,
+});

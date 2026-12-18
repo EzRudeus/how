@@ -4,7 +4,8 @@ A study and development workspace by Rudeus. Search 41 short lessons, try a quiz
 
 ## Pages
 
-- `/` opens the tutor, study library and quiz.
+- `/` opens the tutor and local AI chat.
+- `/library/` opens the searchable study notes, sources and subject quizzes.
 - `/builder/` opens Prompt Lab and the ZIP exporter.
 - `/learn/` opens interactive lessons.
 

@@ -61,6 +61,7 @@ export function setup() {
     box.append(actions);
     reveal(box);
   }
+  showInChat = openTopic;
   function openTopic(entry) {
     last = "Explain " + entry.title;
     study(entry);
@@ -70,7 +71,7 @@ export function setup() {
     thread.replaceChildren();
     const box = message(
       "Where should we start?",
-      "Choose a question or search the library. Switch to Local AI for a conversation about any topic.",
+      "Choose a question or type your own. Switch to Local AI for a conversation about any topic.",
     );
     for (const q of [
       "How does AI learn?",
@@ -85,54 +86,6 @@ export function setup() {
       );
     }
   }
-  function list() {
-    const query = $("filter").value.trim().toLowerCase();
-    const items = library.filter(
-      (e) =>
-        ($("group").selectedIndex === 0 || e.group === $("group").value) &&
-        [e.title, e.keywords, e.body].some((s) =>
-          s.toLowerCase().includes(query),
-        ),
-    );
-    $("total").textContent = items.length + " topics";
-    $("matches").replaceChildren(
-      ...items.map((entry) => button(entry.title, () => openTopic(entry))),
-    );
-    if (!items.length)
-      $("matches").append(el("small", "No match. Try another term."));
-    $("matches").scrollTop = 0;
-  }
-  for (const g of new Set(library.map((e) => e.group)))
-    $("group").add(new Option(g, g));
-  $("group").onchange = $("filter").oninput = list;
-  $("quiz").onclick = () => {
-    const pool = library.filter(
-      (e) => !$("group").selectedIndex || e.group === $("group").value,
-    );
-    const options = [];
-    while (options.length < 3)
-      options.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-    const answer = options[Math.floor(Math.random() * 3)];
-    const box = message("Which concept fits?", answer.body);
-    const result = el("p", "");
-    result.role = "status";
-    for (const e of options)
-      box.append(
-        button(e.title, (ev) => {
-          ev.currentTarget.disabled = true;
-          if (e === answer) {
-            result.textContent = "Correct! " + e.title + ". ";
-            result.append(link(e));
-            for (const btn of box.querySelectorAll("button"))
-              btn.disabled = true;
-          } else
-            result.textContent =
-              "Try again. " + e.title + " deals with a different idea.";
-        }),
-      );
-    box.append(result);
-    $("ask").scrollIntoView();
-  };
   function state(text) {
     $("notes").setAttribute("aria-pressed", !ai);
     $("model").setAttribute("aria-pressed", ai);
@@ -318,6 +271,123 @@ export function setup() {
   }
   $("useIdea").onclick = () => builder(input.value.trim() || last);
   welcome();
-  list();
   state();
+}
+
+let showInChat;
+async function builder(text) {
+  if (!text) {
+    $("question").focus();
+    return;
+  }
+  if (!(await go("/builder/"))) return;
+  $("idea").value = text.slice(0, 1600);
+  $("idea").dispatchEvent(new Event("input", { bubbles: true }));
+  $("showPrompt").click();
+  $("idea").focus({ preventScroll: true });
+}
+
+export function setupLibrary() {
+  const reader = $("reader");
+  function focusReader() {
+    reader.focus({ preventScroll: true });
+    if (matchMedia("(max-width:800px)").matches)
+      reader.scrollIntoView({ block: "start" });
+  }
+  function markTopic(entry) {
+    for (const item of $("matches").querySelectorAll("button"))
+      item.setAttribute("aria-pressed", item.textContent === entry?.title);
+  }
+  function openTopic(entry, focus = true) {
+    markTopic(entry);
+    const group = el("div", entry.group.toUpperCase());
+    const source = link(entry);
+    const actions = el("div", "");
+    actions.className = "readerActions";
+    actions.append(
+      button("Open in tutor →", async () => {
+        if (await go("/")) showInChat(entry);
+      }),
+      button("Try in builder →", () =>
+        builder(
+          "Explain " +
+            entry.title +
+            " using a worked example. Include one common mistake.",
+        ),
+      ),
+    );
+    reader.replaceChildren(
+      group,
+      el("h2", entry.title),
+      el("p", entry.body),
+      source,
+      actions,
+    );
+    if (focus) focusReader();
+  }
+  function list() {
+    const query = $("filter").value.trim().toLowerCase();
+    const items = library.filter(
+      (e) =>
+        ($("group").selectedIndex === 0 || e.group === $("group").value) &&
+        [e.title, e.keywords, e.body].some((s) =>
+          s.toLowerCase().includes(query),
+        ),
+    );
+    $("total").textContent =
+      items.length + (items.length === 1 ? " topic" : " topics");
+    $("matches").replaceChildren(
+      ...items.map((entry) => button(entry.title, () => openTopic(entry))),
+    );
+    if (!items.length)
+      $("matches").append(el("small", "No match. Try another term."));
+    $("matches").scrollTop = 0;
+    if (items.length) openTopic(items[0], false);
+    else
+      reader.replaceChildren(
+        el("h2", "No matching topics"),
+        el("p", "Change the subject or clear your search."),
+      );
+  }
+  for (const g of new Set(library.map((e) => e.group)))
+    $("group").add(new Option(g, g));
+  $("group").onchange = $("filter").oninput = list;
+  $("quiz").onclick = () => {
+    const pool = library.filter(
+      (e) => !$("group").selectedIndex || e.group === $("group").value,
+    );
+    const options = [];
+    while (options.length < 3)
+      options.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    const answer = options[Math.floor(Math.random() * 3)];
+    const box = el("div", "");
+    box.append(
+      el("div", "SUBJECT QUIZ"),
+      el("h2", "Which concept fits?"),
+      el("p", answer.body),
+    );
+    reader.replaceChildren(box);
+    markTopic();
+    const result = el("p", "");
+    result.role = "status";
+    for (const e of options)
+      box.append(
+        button(e.title, (ev) => {
+          ev.currentTarget.disabled = true;
+          if (e === answer) {
+            result.textContent = "Correct! " + e.title + ". ";
+            result.append(link(e));
+            for (const btn of box.querySelectorAll("button:not(:last-child)"))
+              btn.disabled = true;
+          } else
+            result.textContent =
+              "Try again. " + e.title + " deals with a different idea.";
+        }),
+      );
+    box.append(result);
+    box.append(button("Next question →", () => $("quiz").click()));
+    focusReader();
+  };
+
+  list();
 }

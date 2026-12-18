@@ -70,7 +70,12 @@ export function start(routes) {
       event.preventDefault();
       go(link.pathname);
     });
-  const aliases = { "#learn": "/learn/", "#builder": "/builder/", "#ask": "/" };
+  const aliases = {
+    "#library": "/library/",
+    "#learn": "/learn/",
+    "#builder": "/builder/",
+    "#ask": "/",
+  };
   function restore() {
     const target =
       aliases[location.hash] || location.pathname.replace(/index\.html$/, "");
