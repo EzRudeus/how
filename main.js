@@ -236,3 +236,6 @@ function teach(name) {
 }
 options("topics", Object.keys(lessons), teach);
 teach("Binary search");
+
+import { setup } from "./desk.js";
+setup(() => promptText);

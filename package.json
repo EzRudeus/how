@@ -9,8 +9,10 @@
     "test": "node --test"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.0",
     "@fontsource/press-start-2p": "^5.2.0",
-    "@fontsource/ibm-plex-mono": "^5.2.0"
+    "@huggingface/transformers": "^4.3.2",
+    "fflate": "^0.8.4"
   },
   "devDependencies": {
     "vite": "^7.3.0"

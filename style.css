@@ -172,7 +172,7 @@ footer {
   border-radius: 50%;
   transform: rotate(-17deg);
 }
-#builder,
+#workspace,
 .lessons,
 .pair,
 #modes {
@@ -180,7 +180,7 @@ footer {
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
-#builder,
+#workspace,
 #result,
 #learn {
   scroll-margin: 20px;
@@ -485,7 +485,7 @@ footer {
   .wrap {
     width: min(600px, 91%);
   }
-  #builder,
+  #workspace,
   .lessons {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -625,4 +625,203 @@ button:disabled {
   #idea {
     height: 128px;
   }
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+#ask,
+#builder {
+  scroll-margin: 16px;
+}
+#ask .bar {
+  min-height: 55px;
+}
+#ask .inside {
+  padding: 16px 20px;
+}
+.switch,
+.sendrow,
+.kit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.switch button,
+.pick {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 13px;
+}
+#status,
+#kitStatus {
+  display: block;
+  color: var(--mint);
+  margin-top: 9px;
+}
+#thread {
+  min-height: 190px;
+  max-height: 390px;
+  overflow: auto;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+  margin: 10px 0 14px;
+}
+#thread p,
+#install p,
+.kit p {
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.7;
+}
+#thread p {
+  color: #e1e9e6;
+}
+#thread h3 {
+  color: var(--purple);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+#thread article {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+#thread article:last-child {
+  border: none;
+}
+#thread a,
+#install a {
+  color: var(--mint);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#thread .pick,
+#install .step {
+  margin: 9px 7px 0 0;
+}
+#thread .pick:hover,
+#matches button:hover {
+  background: #17322b;
+  color: var(--mint);
+}
+#question {
+  min-height: 67px;
+  margin: 5px 0 10px;
+}
+.sendrow {
+  justify-content: space-between;
+}
+.sendrow .primary {
+  width: auto;
+  margin: 0;
+  min-height: 41px;
+}
+.shelf input {
+  border: 1px solid #35403e;
+  border-radius: 9px;
+  padding: 11px;
+  font-size: 13px;
+  background: #0a0e0e;
+}
+#matches {
+  overflow: auto;
+  max-height: 274px;
+  margin: 12px 0;
+  scrollbar-width: thin;
+}
+#matches button {
+  padding: 10px 4px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  text-align: left;
+}
+#matches button:after {
+  content: "↗";
+  color: var(--mint);
+}
+#quiz {
+  color: var(--purple);
+  width: 100%;
+}
+.sectionTitle {
+  padding: 58px 0 22px;
+}
+.sectionTitle h2 {
+  font: clamp(19px, 3vw, 28px)/1.5 var(--pixel);
+  margin: 12px 0;
+}
+.kit {
+  margin-top: 20px;
+  justify-content: space-between;
+}
+.kit p {
+  max-width: 600px;
+  margin-top: 6px;
+}
+.kit .step {
+  color: var(--mint);
+}
+#install p {
+  margin-top: 14px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 800px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #matches {
+    max-height: 168px;
+  }
+  #ask .inside {
+    padding: 15px;
+  }
+}
+@media (max-width: 420px) {
+  nav {
+    gap: 9px;
+    font-size: 10px;
+  }
+  .git {
+    padding: 4px;
+  }
+  .logo {
+    gap: 3px;
+  }
+  #thread {
+    min-height: 130px;
+  }
+  .pick {
+    font-size: 11px;
+    padding: 7px;
+  }
+  .sendrow {
+    gap: 5px;
+  }
+  .sendrow button {
+    font-size: 11px;
+  }
+}
+
+#thread {
+  position: relative;
+}
+.shelf input {
+  width: 100%;
+}
+.chat,
+.shelf {
+  max-width: 100%;
+}
+.chat .inside {
+  min-width: 0;
 }
