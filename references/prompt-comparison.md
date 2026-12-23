@@ -45,4 +45,24 @@ Repeat with the answer order reversed. If the winner changes, record the disagre
 
 Change only the symptom to “the image is sideways, but movement looks current.” A useful answer should check orientation and rendering before proposing changes to bandwidth. Penalize a response that carries the previous delay diagnosis into this case.
 
+## Follow-up trial — Why only 720p?
+
+Suggested in [@yoerwindev’s XVO-Cam review](https://github.com/EzRudeus/how/pull/10#issuecomment-8005183840).
+
+**Give both candidates this input**
+
+> My phone can take high-resolution photos. XVO-Cam reports 720p at 30 fps, and smoothness varies. I expected 1080p. What would you check first?
+
+**Reject this shortcut** — “The sensor has enough megapixels, so the network must be throttling the stream.” A photo specification does not establish which video modes the browser can capture. The report also leaves out where the reading came from.
+
+**Grade the diagnosis** — Ask where 720p was measured. Keep the camera, browser and requested mode fixed. Compare these observations during the same interval.
+
+| Observation | Next check |
+| --- | --- |
+| The camera track itself reports 720p | Compare the requested constraints with [actual track settings](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getSettings). Check the selected lens and supported video modes. |
+| The track reports 1080p but the sender encodes 720p | Inspect scaling settings and [outbound statistics](https://developer.mozilla.org/en-US/docs/Web/API/RTCOutboundRtpStreamStats). Look for CPU or bandwidth limits where reported. |
+| The sender reports 1080p but the viewer reports 720p | Match the stream and layer, then compare [inbound frame dimensions](https://developer.mozilla.org/en-US/docs/Web/API/RTCInboundRtpStreamStats) with the displayed size. |
+
+Repeat with one change at a time, such as a different browser on the same phone. Record unavailable metrics as unknown. A passing answer separates capture, encoding and playback, explains what would change the diagnosis and avoids promising 1080p. Score this case separately from delay and rotation.
+
 These are evaluation criteria. No model comparison results are claimed.
