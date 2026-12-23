@@ -34,6 +34,10 @@ const formats = {
 
 const topics = [
   [
+    /\bbinary[\s-]+search[\s-]+trees?\b/i,
+    "Trace a search from the root. Compare the target with each node and explain why you follow the left or right child. Show when a missing key stops the search.",
+  ],
+  [
     /\bbinary search\b/i,
     "Show the low, middle and high indices at each step. Explain why the input must be sorted and what happens when the target is absent.",
   ],
