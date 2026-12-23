@@ -19,6 +19,23 @@ An agent should investigate camera capture, video encoding, network
 transmission, decoding and rendering individually before proposing
 a solution.
 
+### Is the video late or just rotated incorrectly?
+
+Put a running stopwatch in the camera view. Record the phone scene
+and desktop display together with a second device. Compare the two
+readings in the same frame before and after rotating the phone.
+Keep the network, camera and quality setting fixed.
+
+- If the time gap stays stable but the picture is sideways, inspect
+  orientation events, frame dimensions and display transforms.
+- If the gap grows, compare capture, encode and receive statistics
+  over the same interval. A steady frame rate can still hide a delay.
+- If both change, test them separately. Repeat with rotation locked
+  before attributing the slowdown to the network.
+
+Record the device, browser, actual resolution and test duration.
+Use a test scene without faces, pairing codes or private content.
+
 ## Scalability
 
 - Determine which resources increase with each connected user.

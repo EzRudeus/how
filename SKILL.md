@@ -11,6 +11,7 @@ Read only the relevant reference.
 
 - **Orient, explain or debug** — [Repository handoff](references/repository.md). Trace one example from input to output. Cite the file and symbol behind important claims.
 - **Draft or improve** — [Prompt workshop](references/prompts.md). Preserve the user's language, audience, examples and hard limits. Make completion observable.
+- **Review architecture** — [Architecture critique](references/architecture-critique.md). Trace the current design first. Rank findings by user impact and evidence. Include a check that could disprove each suspected cause.
 - **Critique, contradict, research or compare** — [Review and evaluation](references/review.md). Explain current behavior, find the strongest counterexample and check it. For evidence on prompting, see [Sources](references/sources.md).
 - **Build a skill** — [Skill builder](references/skills.md). Separate the repeatable procedure from today's data. Include a near miss that should not trigger the skill.
 

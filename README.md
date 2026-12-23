@@ -10,6 +10,7 @@ A text-only prompt kit for getting a new agent up to speed in a Git repository. 
 | --- | --- |
 | Understand an unfamiliar repo or trace a bug | [Repository handoff](references/repository.md) |
 | Turn a rough idea into a precise prompt | [Prompt workshop](references/prompts.md) |
+| Review architecture and diagnose bottlenecks | [Architecture critique](references/architecture-critique.md) |
 | Challenge a plan, check research or compare answers | [Review and evaluation](references/review.md) |
 | Turn a repeatable task into a skill | [Skill builder](references/skills.md) |
 
