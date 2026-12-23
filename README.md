@@ -12,6 +12,7 @@ A text-only prompt kit for getting a new agent up to speed in a Git repository. 
 | Turn a rough idea into a precise prompt | [Prompt workshop](references/prompts.md) |
 | Review architecture and diagnose bottlenecks | [Architecture critique](references/architecture-critique.md) |
 | Challenge a plan, check research or compare answers | [Review and evaluation](references/review.md) |
+| Run a side-by-side prompt trial | [Comparison worksheet](references/prompt-comparison.md) |
 | Turn a repeatable task into a skill | [Skill builder](references/skills.md) |
 
 ## Use with an agent
