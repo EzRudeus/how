@@ -303,6 +303,28 @@ export const library = Object.entries(groups).flatMap(([group, rows]) =>
   })),
 );
 
+function filterText(text) {
+  return text
+    .toLowerCase()
+    .replace(/’/g, "'")
+    .replace(/\b-\b/g, " ")
+    .replace(/\s+/g, " ");
+}
+
+export function filterLibrary(input, group) {
+  const query = input.trim().toLowerCase();
+  const normalized = filterText(query);
+  return library.filter(
+    (entry) =>
+      (!group || entry.group === group) &&
+      [entry.title, entry.keywords, entry.body].some(
+        (field) =>
+          field.toLowerCase().includes(query) ||
+          filterText(field).includes(normalized),
+      ),
+  );
+}
+
 function words(input) {
   return input.toLowerCase().replace(/['’]s\b/g, "").match(/[a-z0-9]+/g) || [];
 }

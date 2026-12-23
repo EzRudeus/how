@@ -1,5 +1,5 @@
 import { go } from "./pages.js";
-import { library, search } from "./library.js";
+import { filterLibrary, library, search } from "./library.js";
 import { createWorker } from "./tutor.js";
 
 const $ = (id) => document.getElementById(id);
@@ -326,13 +326,10 @@ export function setupLibrary() {
     if (focus) focusReader();
   }
   function list() {
-    const query = $("filter").value.trim().toLowerCase();
-    const items = library.filter(
-      (e) =>
-        ($("group").selectedIndex === 0 || e.group === $("group").value) &&
-        [e.title, e.keywords, e.body].some((s) =>
-          s.toLowerCase().includes(query),
-        ),
+    const group = $("group");
+    const items = filterLibrary(
+      $("filter").value,
+      group.selectedIndex === 0 ? undefined : group.value,
     );
     $("total").textContent =
       items.length + (items.length === 1 ? " topic" : " topics");
