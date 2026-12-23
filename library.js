@@ -183,7 +183,7 @@ const groups = {
   "Language models": [
     [
       "Language models",
-      "llm gpt chatgpt predict next word generative ai",
+      "llm llms gpt gpts chatgpt predict next word generative ai",
       "A causal language model converts text into tokens, computes scores for the next token and chooses one. It appends that token and repeats. Training adjusts parameters using examples. Ordinary chat changes the context, not the trained weights. Plausible continuations can be factually wrong.",
       "2005.14165",
     ],
