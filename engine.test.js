@@ -22,11 +22,13 @@ test("every mode respects context and asks for a topic-specific check", () => {
   }
   assert.deepEqual(build({ idea: " " }), []);
 });
+
 test("temperature redistributes a fixed probability mass", () => {
   assert.ok(probabilities(0.2)[0] > probabilities(2)[0]);
   for (const t of [0.2, 1, 2])
     assert.ok(Math.abs(probabilities(t).reduce((a, b) => a + b) - 1) < 1e-10);
 });
+
 test("search terminates for present and absent targets", () => {
   const values = [2, 4, 7, 11, 14, 19, 23, 28, 31];
   for (let t = 0; t <= 32; t++) {
@@ -56,9 +58,29 @@ test("binary search trees use tree traversal guidance", () => {
     extra: "",
   });
 
-  const focus = rows.find(([title]) => title === "Focus")[1];
+  const focusRow = rows.find(([title]) => title === "Focus");
+  assert.ok(focusRow, "Focus section should exist");
 
+  const focus = focusRow[1];
   assert.match(focus, /root/i);
   assert.match(focus, /child/i);
-  assert.doesNotMatch(focus, /middle index|sorted array|indices|must be sorted/i);
+  assert.doesNotMatch(
+    focus,
+    /middle index|sorted array|indices|must be sorted/i
+  );
+});
+
+test("BST explanations recognize differently worded tree questions", () => {
+  const rows = build({
+    idea: "Describe how nodes are connected in a binary search tree",
+    mode: "Explain",
+    depth: "Beginner",
+    format: "Step by step",
+    extra: "",
+  });
+
+  const output = rows.flat().join(" ");
+
+  assert.match(output, /root/i);
+  assert.match(output, /child/i);
 });
