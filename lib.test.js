@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { library, search } from "./library.js";
+import { filterLibrary, library, search } from "./library.js";
 import { readFileSync } from "node:fs";
 test("lesson search ranks topic names and abbreviations", () => {
   for (const [query, name] of [
@@ -21,6 +21,20 @@ test("apostrophe suffixes do not match unrelated lessons", () => {
     assert.deepEqual(search(`What${suffix} the weather?`), []);
     assert.equal(search(`Dijkstra${suffix} algorithm`)[0]?.title, "Dijkstra’s algorithm");
   }
+});
+
+test("library search accepts common punctuation variants", () => {
+  for (const [query, title] of [
+    ["Dijkstra's algorithm", "Dijkstra’s algorithm"],
+    ["breadth first search", "Breadth-first search"],
+    [" SELF  ATTENTION ", "Self-attention"],
+  ]) {
+    const entry = library.find((item) => item.title === title);
+    assert.ok(entry);
+    assert.ok(filterLibrary(query, entry.group).includes(entry));
+    assert.deepEqual(filterLibrary(query, "Other"), []);
+  }
+  assert.deepEqual(filterLibrary(""), library);
 });
 
 test("each card has a local chapter and a source", () => {
