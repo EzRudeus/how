@@ -304,7 +304,7 @@ export const library = Object.entries(groups).flatMap(([group, rows]) =>
 );
 
 function words(input) {
-  return input.toLowerCase().match(/[a-z0-9]+/g) || [];
+  return input.toLowerCase().replace(/['’]s\b/g, "").match(/[a-z0-9]+/g) || [];
 }
 const omit = new Set(
   "a an the my your how why what is do i explain of it in to for with can you on which where have was does and or did this are me please by as give examples from work working works about one answer word words question simple example show example using use again here guide help please step steps make create need want model models data".split(
