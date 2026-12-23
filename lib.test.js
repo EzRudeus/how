@@ -8,6 +8,8 @@ test("lesson search ranks topic names and abbreviations", () => {
     ["How does AI learn?", "Machine learning"],
     ["Explain binary search", "Binary search"],
     ["How does a transformer work?", "Transformers"],
+    ["What are LLMs?", "Language models"],
+    ["GPTs", "Language models"],
     ["bfs", "Breadth-first search"],
   ])
     assert.equal(search(query)[0]?.title, name);
