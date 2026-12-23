@@ -1,14 +1,22 @@
 # How
 
-I built How to learn how AI and algorithms work by trying things out. You can step through binary search, see how a model picks the next token, or turn a rough idea into a prompt and download a [project kit](knowledge/README.md).
+A text-only prompt kit for getting a new agent up to speed in a Git repository. Replace the brackets and paste this into your agent.
 
-The optional AI chat runs in your browser. It needs about 540 MB for the first download. No API key required.
+> Read the repository instructions and check the current revision and local changes. I want [outcome]. Trace [example] through the relevant files. Tell me what you verified, what could break, and the smallest change that meets [acceptance criteria]. Stay within [scope]. Start with a read-only review.
 
-## Run locally
+## Pick a task
 
-Use Node.js 22.12 or newer.
+| I need to… | Start here |
+| --- | --- |
+| Understand an unfamiliar repo or trace a bug | [Repository handoff](references/repository.md) |
+| Turn a rough idea into a precise prompt | [Prompt workshop](references/prompts.md) |
+| Challenge a plan, check research or compare answers | [Review and evaluation](references/review.md) |
+| Turn a repeatable task into a skill | [Skill builder](references/skills.md) |
 
-```sh
-npm ci
-npm run dev
-```
+## Use with an agent
+
+Point your agent at [SKILL.md](SKILL.md). For Codex, put SKILL.md and the references folder in ~/.codex/skills/how/ and start a new session.
+
+Try **$how improve this brief — make search work when users leave out hyphens.**
+
+The kit is plain Markdown. It needs no server, package installation or API key of its own. You supply the agent. [Sources](references/sources.md) explain the techniques behind the prompts.
