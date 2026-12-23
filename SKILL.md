@@ -13,6 +13,7 @@ Read only the relevant reference.
 - **Draft or improve** — [Prompt workshop](references/prompts.md). Preserve the user's language, audience, examples and hard limits. Make completion observable.
 - **Review architecture** — [Architecture critique](references/architecture-critique.md). Trace the current design first. Rank findings by user impact and evidence. Include a check that could disprove each suspected cause.
 - **Critique, contradict, research or compare** — [Review and evaluation](references/review.md). Explain current behavior, find the strongest counterexample and check it. For evidence on prompting, see [Sources](references/sources.md).
+- **Run a prompt comparison** — Use the [comparison worksheet](references/prompt-comparison.md) when a user wants a repeatable trial. Set the scoring criteria first and distinguish proposed tests from observed results.
 - **Build a skill** — [Skill builder](references/skills.md). Separate the repeatable procedure from today's data. Include a near miss that should not trigger the skill.
 
 Combine relevant checks into one response. Keep short requests short. For broad requests, identify the uncertainty most likely to change the outcome. Ask only when it blocks useful or safe progress. Otherwise state a reversible assumption and proceed.
