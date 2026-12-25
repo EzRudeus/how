@@ -1,0 +1,4 @@
+interface:
+  display_name: "Overlord"
+  short_description: "Plan, build and verify technical work"
+  default_prompt: "Use $overlord to trace this bug, fix its cause and verify the result."

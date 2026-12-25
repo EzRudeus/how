@@ -1,24 +1,13 @@
-# How
+# Overlord
 
-A text-only prompt kit for getting a new agent up to speed in a Git repository. Replace the brackets and paste this into your agent.
+One skill for turning a rough idea into a clear brief, a working change or a reviewed pull request. It combines How, Pro Dev and Quality PR.
 
-> Read the repository instructions and check the current revision and local changes. I want [outcome]. Trace [example] through the relevant files. Tell me what you verified, what could break, and the smallest change that meets [acceptance criteria]. Stay within [scope]. Start with a read-only review.
+Copy [SKILL.md](SKILL.md), `references/` and `agents/` into `~/.codex/skills/overlord/`. Start a new session and try one of these.
 
-## Pick a task
+- `$overlord Trace why the camera preview lags. Show me the evidence before editing.`
+- `$overlord Fix the CSV import bug and add a regression test. Keep it local.`
+- `$overlord Improve this prompt and compare both versions on the same inputs.`
 
-| I need to… | Start here |
-| --- | --- |
-| Understand an unfamiliar repo or trace a bug | [Repository handoff](references/repository.md) |
-| Turn a rough idea into a precise prompt | [Prompt workshop](references/prompts.md) |
-| Review architecture and diagnose bottlenecks | [Architecture critique](references/architecture-critique.md) |
-| Challenge a plan, check research or compare answers | [Review and evaluation](references/review.md) |
-| Run a side-by-side prompt trial | [Comparison worksheet](references/prompt-comparison.md) |
-| Turn a repeatable task into a skill | [Skill builder](references/skills.md) |
+The [AI guide](references/ai-decisions.md) covers 20 practical decisions. The [prompt worksheet](references/prompt-comparison.md) and [architecture checklist](references/architecture-critique.md) also work on their own.
 
-## Use with an agent
-
-Point your agent at [SKILL.md](SKILL.md). For Codex, put SKILL.md and the references folder in ~/.codex/skills/how/ and start a new session.
-
-Try **$how improve this brief — make search work when users leave out hyphens.**
-
-The kit is plain Markdown. It needs no server, package installation or API key of its own. You supply the agent. [Sources](references/sources.md) explain the techniques behind the prompts.
+The skill is plain text. It needs no separate service or API key.
