@@ -17,3 +17,5 @@ Use the project's template. Put the user-visible failure first, then the smalles
 Confirm authorization, authenticated account, repository, fork parent, base, head and commit. Check the intended identity for each service separately. Never place credentials in the patch or report.
 
 After a timeout, look up the branch and existing PR before resubmitting. If access is denied, keep the tested branch and report the blocker. Respect review requirements. Verify the remote SHA, PR URL, CI state and merge status separately. For review feedback, reproduce the concern and update the same branch when authorized. A pushed branch, an open PR, a merge and a deployment are distinct outcomes.
+
+Check the latest identity request against repository policy. Distinguish author, committer and genuine co-author credit. Prefer per-commit settings. Verify the resulting metadata before pushing. Check the deployed revision and affected route before calling a change live. If a preview passes but production still has the old revision, say so. Never infer merge permission from a request to open a PR.

@@ -1,0 +1,5 @@
+# Project goals and triage
+
+Confirm scope, baseline, exclusions and authority. Record outcome, baseline, metric, units, target, guardrails, fixture, owner and rollback. Protect user work, retention choices and unrelated functionality. Verify correct local outputs, no unexpected transfers, offline reload, accessible mobile use and no data loss. Prioritize privacy and correctness before speed. Measure p50 and p95 usable interaction separately from build cost.
+
+Inventory open issues and PRs with pagination, cache by update time and honor rate limits. Split review when requested, capped at 30 concurrent reviewers and hardware limits. Read full threads, diffs, current code, history and closed precedents. Protect maintainer activity within seven days. Classify fixed, duplicate, stale, out of scope, trivial or actionable with evidence. Preserve uncertainty. Before closure show totals, up to 20 examples including least certain, three proposed comments and priorities. Wait for approval. Recheck each item, skip changed items, give specific reasons, disclose automated triage and offer reopening. Report remaining priorities.
