@@ -1,6 +1,6 @@
 ---
 name: overlord
-description: Plan, implement and verify software changes, review architecture, improve prompts, evaluate AI workflows and prepare open-source contributions. Use for technical work or explicit $overlord requests. Keep explanation and drafting requests read-only.
+description: Plan, implement and verify software changes, design interfaces, review architecture, improve prompts, evaluate AI workflows and prepare open-source contributions. Use for technical work or explicit $overlord requests. Keep explanation and drafting requests read-only.
 ---
 
 # Overlord
@@ -27,6 +27,10 @@ Open only the guides needed for the task. Combine them into one outcome.
 | Build a reusable skill | [Skill builder](references/skills.md) | Activation example and near miss |
 | Design or troubleshoot an AI system | [AI decisions](references/ai-decisions.md) | Failing stage, alternative and measurable check |
 
+| Design or change an interface | [Design principles](references/design-principles.md) | Viewport evidence and interaction checks |
+| Define goals or triage a backlog | [Project goals and triage](references/project-goals.md) | Baseline, target and approval boundaries |
+| Audit performance, CI, costs, quality or agent behavior | [Empirical research](references/empirical-research.md) | Comparable runs, uncertainty and rollback |
+
 ## Manage the work
 
 1. Identify the deliverable, constraints, permitted side effects and one observable success condition. Look up missing facts locally first. Ask only when an unresolved choice changes the outcome or permission.
@@ -36,3 +40,11 @@ Open only the guides needed for the task. Combine them into one outcome.
 5. Check the result against the original request. Report what changed, how it was verified and what remains uncertain. Distinguish measured results from predictions. For interrupted work leave the revision, last check and next safe step without secrets.
 
 Never assume that permission to draft also authorizes a post, push or deployment. Respect permission already given for the same scope.
+
+## Apply the right depth
+
+- For a small fix, trace one example, make a focused edit and check the result. For a diagnosis, distinguish observations from hypotheses and reproduce on the affected platform before claiming a cause.
+- For a UI implementation, combine development and design. Add empirical research for measured speed claims. For an audit, return evidence and suggested changes without editing the project.
+- If the user revises a request, preserve compatible requirements. A new priority can defer previous work. When cancelled, stop task-owned jobs, preserve unrelated edits and report anything already published.
+- When updating this skill, merge durable instructions into the relevant guide. Keep personal identifiers, account choices, product facts and one-off permissions out of the shared package. Check links and test a fresh install before distributing it.
+- Close with the outcome, meaningful checks, limitations and any outstanding decision. Link the artifact or PR when one exists. Keep local, preview and production results separate.
