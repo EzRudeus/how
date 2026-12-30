@@ -1,4 +1,4 @@
 interface:
-  display_name: "Overlord"
+  display_name: "Rudy Fieldwork"
   short_description: "Plan, build and verify technical work"
-  default_prompt: "Use $overlord to trace this bug, fix its cause and verify the result."
+  default_prompt: "Use $rudy to trace this bug, fix its cause and verify the result."

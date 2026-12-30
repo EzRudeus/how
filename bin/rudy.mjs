@@ -8,8 +8,8 @@ import { lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSyn
 const root = fileURLToPath(new URL('../', import.meta.url));
 const version = JSON.parse(readFileSync(join(root, 'package.json'))).version;
 const agents = { codex: '.agents', claude: '.claude', cursor: '.cursor', copilot: '.github', gemini: '.gemini' };
-const usage = `Overlord ${version}
-overlord [install|check|list] [--agent codex|claude|cursor|copilot|gemini|all]
+const usage = `Rudy ${version}
+rudy [install|check|list] [--agent codex|claude|cursor|copilot|gemini|all]
          [--project | --dir SKILLS_DIRECTORY] [--dry-run] [--replace]
 Default: install for Codex in ~/.agents/skills. Replacement keeps a backup.`;
 
@@ -32,7 +32,7 @@ function inspect(target, files) {
 function install(target, files, replace) {
   const skills = dirname(target);
   mkdirSync(skills, { recursive: true });
-  const stage = mkdtempSync(join(skills, '.overlord-install-'));
+  const stage = mkdtempSync(join(skills, '.rudy-install-'));
   let backup;
   try {
     for (const [name, content] of files) {
@@ -40,8 +40,8 @@ function install(target, files, replace) {
       writeFileSync(join(stage, name), content);
     }
     if (replace) {
-      const folder = mkdtempSync(join(dirname(skills), 'overlord-backup-'));
-      backup = join(folder, 'overlord');
+      const folder = mkdtempSync(join(dirname(skills), 'rudy-backup-'));
+      backup = join(folder, 'rudy');
       renameSync(target, backup);
       console.log('Backup:', backup);
     }
@@ -71,7 +71,7 @@ function main() {
   if (command === 'list') return console.log(guides.map(n => n.slice(0,-3)).join('\n'));
   if (args.dir !== undefined && (!args.dir.trim() || args.agent || args.project))
     throw Error('Use --dir with a path and without --agent or --project');
-  const files = new Map(['SKILL.md', 'agents/openai.yaml', ...guides.map(n => 'references/' + n)]
+  const files = new Map(['SKILL.md', 'agents/openai.yaml', 'scripts/fieldwork.mjs', ...guides.map(n => 'references/' + n)]
     .map(name => [name, readFileSync(join(root, name))]));
   const base = args.project ? process.cwd() : homedir();
   const names = args.agent === 'all' ? Object.keys(agents) : [args.agent ?? 'codex'];
@@ -79,7 +79,7 @@ function main() {
     if (!Object.hasOwn(agents, name)) throw Error('Unknown agent: ' + name);
     const folder = !args.project && name === 'copilot' ? '.copilot' : agents[name];
     const skills = args.dir ? resolve(args.dir) : join(base, folder, 'skills');
-    const target = join(skills, 'overlord');
+    const target = join(skills, 'rudy');
     if (stat(skills)?.isSymbolicLink() || (!args.dir && stat(dirname(skills))?.isSymbolicLink()))
       throw Error('Use --dir with the real skills path: ' + skills);
     const state = inspect(target, files);

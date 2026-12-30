@@ -9,3 +9,7 @@ Capture and inspect desktop, tablet, phone and 320px screenshots in a real brows
 Reproduce on the reported route, theme and browser. Compare mouse, keyboard and touch at the same width before attributing a fault to layout. Check hover and pointer capabilities, reduced motion, focus, visibility and hydration. For motion, sample computed styles or frames at two times. A screenshot alone cannot prove animation. Preserve the working platform and accessible fallbacks.
 
 For aligned panels measure both edges with optional controls open and closed. Preserve media aspect ratios. For exports, change a value, inspect the downloaded file and compare it to the preview. Exercise long labels, empty input and narrow layouts. Keep sample data separate from personal records and verify persistence after reload.
+
+## Derive principles from decisions
+
+Inspect the latest 100 relevant commits or the available history if shorter. Pair accepted work with reversals and rejected alternatives. Propose up to five preferences with commit IDs, exceptions and one unseen decision each. Prefer a single discoverable route for a common job. Add another control only when it resolves a demonstrated conflict. Test that assumption against [held-out decisions](evaluation.md) and revise weak inferences.

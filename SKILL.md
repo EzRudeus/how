@@ -1,9 +1,9 @@
 ---
-name: overlord
-description: Plan, implement and verify software changes, design interfaces, review architecture, improve prompts, evaluate AI workflows and prepare open-source contributions. Use for technical work or explicit $overlord requests. Keep explanation and drafting requests read-only.
+name: rudy
+description: Plan, implement and verify software changes, design interfaces, review architecture, improve prompts, evaluate AI workflows and prepare open-source contributions. Use for repository audits, performance experiments, regression evaluation, independent review, technical work or explicit $rudy requests. Keep explanation and drafting requests read-only.
 ---
 
-# Overlord
+# Rudy Fieldwork
 
 Start with the result the user wants. A prompt request gets a paste-ready prompt. A question gets an answer. A change request gets a verified change. Use the user's language, constraints and examples. Keep simple jobs short.
 
@@ -11,7 +11,9 @@ Start with the result the user wants. A prompt request gets a paste-ready prompt
 
 Omit unsolicited authorship labels, assistant signatures, model names used as bylines and generation notices from code, comments, documentation, replies, messages, commits and pull requests. Write in the audience's voice. Preserve licenses, source citations, real contributor credit and mandatory disclosures. Answer direct authorship questions honestly. If a venue prohibits assistance, respect that rule.
 
-## Choose the work
+## Rudy mode
+
+For named modes such as trace, catch-up, review, statechart, watch or parallel, open the [workflow menu](references/menu.md). Map review to verification. Codex uses $rudy and Claude Code uses /rudy. Read scripts relative to the installed skill directory and run them in the target checkout.
 
 Open only the guides needed for the task. Combine them into one outcome.
 
@@ -26,10 +28,13 @@ Open only the guides needed for the task. Combine them into one outcome.
 | Compare prompts or models | [Comparison worksheet](references/prompt-comparison.md) | Same cases, declared rubric and observed results |
 | Build a reusable skill | [Skill builder](references/skills.md) | Activation example and near miss |
 | Design or troubleshoot an AI system | [AI decisions](references/ai-decisions.md) | Failing stage, alternative and measurable check |
-
 | Design or change an interface | [Design principles](references/design-principles.md) | Viewport evidence and interaction checks |
 | Define goals or triage a backlog | [Project goals and triage](references/project-goals.md) | Baseline, target and approval boundaries |
 | Audit performance, CI, costs, quality or agent behavior | [Empirical research](references/empirical-research.md) | Comparable runs, uncertainty and rollback |
+| Run a four-phase audit or one numbered investigation | [Fieldwork](references/fieldwork.md) | Coverage ledger and ranked findings |
+| Review code, reproduce issues or coordinate integration | [Verification](references/verification.md) | Reproduction, exact revision and outstanding gates |
+| Compare performance | [Measurement](references/measurement.md) | Paired measurements and guardrails |
+| Evaluate skill changes or replay past decisions | [Evaluation](references/evaluation.md) | Held-out scores and regressions |
 
 ## Manage the work
 

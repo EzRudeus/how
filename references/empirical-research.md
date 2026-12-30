@@ -15,3 +15,5 @@ Rank wins by benefit then risk. With authorization open one focused PR per indep
 ## Browser performance
 
 Separate first usable interaction, first tool open and repeat use. Measure transferred bytes, long tasks and storage pressure on a cold and warm cache. Test background downloads against slow connections, offline reload and foreground interactions. For stress tests use an authorized target, a bounded load and stop conditions. Report the actual concurrency, duration, error rate and latency distribution.
+
+Before building a new request, state which principle it supports, the expected change in the project metric and what would falsify the idea. Try a small reversible experiment. If the idea fails, show the evidence. With permission, record durable corrections in the appropriate guide and replay five held-out decisions.
