@@ -2,7 +2,6 @@
 
 These references inform the kit. The examples are original practice cases. They do not establish a universal accuracy gain.
 
-- [How](https://github.com/poteto/how) inspired the pattern of tracing a system before critiquing it. This kit can be used by one agent.
 - [OpenAI prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) informs the separation of instructions, examples and context.
 - [The Prompt Report](https://arxiv.org/abs/2406.06608) surveys prompting techniques. Select a method for a specific failure and evaluate it on the intended task.
 - [ReAct](https://arxiv.org/abs/2210.03629) connects decisions with tool observations. In a repo, use the result of a targeted check to choose the next step.

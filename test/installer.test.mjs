@@ -6,14 +6,14 @@ import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const cli = fileURLToPath(new URL('../bin/overlord.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../bin/rudy.mjs', import.meta.url));
 function sandbox(t) {
-  const cwd = mkdtempSync(join(tmpdir(), 'overlord-'));
+  const cwd = mkdtempSync(join(tmpdir(), 'rudy-'));
   t.after(() => rmSync(cwd, {recursive:true, force:true}));
   const run = (...args) => spawnSync(process.execPath, [cli,...args], {
     cwd, env: {...process.env, HOME:cwd, USERPROFILE:cwd}, encoding:'utf8'
   });
-  return {cwd, run, skill:join(cwd,'.agents/skills/overlord')};
+  return {cwd, run, skill:join(cwd,'.agents/skills/rudy')};
 }
 
 test('default install includes all linked guides and agent metadata', t => {
@@ -22,7 +22,7 @@ test('default install includes all linked guides and agent metadata', t => {
   assert.equal(run().status,0);
   assert.equal(run('check').status,0);
   assert.match(run().stdout,/current/);
-  assert.match(readFileSync(join(skill,'agents/openai.yaml'),'utf8'),/Overlord/);
+  assert.match(readFileSync(join(skill,'agents/openai.yaml'),'utf8'),/Rudy/);
   const text = readFileSync(join(skill,'SKILL.md'),'utf8');
   for (const guide of run('list').stdout.trim().split('\n'))
     assert.ok(text.includes('references/'+guide+'.md'),guide);
@@ -63,9 +63,9 @@ test('project and custom destinations', t => {
   assert.equal(run('check','--dir','custom').status,0);
 });
 
-test('reject redirected target even with replacement', {skip:process.platform==='win32'}, t => {
+test('reject redirected target even with replacement', t => {
   const {run,cwd,skill} = sandbox(t);
   mkdirSync(dirname(skill),{recursive:true});
-  symlinkSync(cwd,skill);
+  symlinkSync(cwd,skill,process.platform === 'win32' ? 'junction' : 'dir');
   assert.equal(run('--replace').status,1);
 });

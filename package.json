@@ -1,9 +1,9 @@
 {
-  "name": "@ezrudeus/overlord",
-  "version": "1.0.0",
-  "description": "Install and verify the Overlord agent skill and its workflow guides",
-  "bin": { "overlord": "bin/overlord.mjs" },
-  "files": ["bin", "SKILL.md", "references", "agents"],
+  "name": "@ezrudeus/rudy",
+  "version": "2.0.0",
+  "description": "Install and verify the Rudy agent skill and its workflow guides",
+  "bin": { "rudy": "bin/rudy.mjs" },
+  "files": ["bin", "scripts", "SKILL.md", "references", "agents"],
   "engines": { "node": ">=18" },
   "repository": "github:EzRudeus/how",
   "scripts": { "test": "node --test" }
